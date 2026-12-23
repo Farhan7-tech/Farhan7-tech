@@ -3,7 +3,8 @@
   "private": true,
   "description": "Generates the animated SVGs used in the Farhan7-tech profile README.",
   "scripts": {
-    "build": "node build.js"
+    "build": "node build.js",
+    "stats": "node build.js --refresh-stats && node build.js"
   },
   "dependencies": {
     "@fontsource/geist-mono": "^5.2.5",

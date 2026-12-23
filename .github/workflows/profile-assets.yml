@@ -1,8 +1,9 @@
 name: Profile assets
 
 # Rebuilds the live images on the profile README and publishes them to the `output` branch:
-#   now.svg                  latest public work (design/build.js --now)
-#   3d-dark.svg / 3d-light.svg   3D contribution graph
+#   now.svg / now-m.svg          latest public work (design/build.js --live)
+#   stats.svg / stats-m.svg      contributions in the last 12 months (same call)
+#   3d-dark.svg / 3d-light.svg   3D contribution graph, without its 418 grow-in animations
 #   snake.svg / snake-dark.svg   contribution snake
 on:
   schedule:
@@ -33,13 +34,13 @@ jobs:
         with:
           node-version: 22
 
-      - name: Now card
+      - name: Now and stats cards
         working-directory: design
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           npm install --no-audit --no-fund
-          node build.js --now ../dist
+          node build.js --live ../dist
 
       - name: 3D contribution graph
         uses: yoshi389111/github-profile-3d-contrib@v0.9.3
@@ -50,6 +51,7 @@ jobs:
       - run: |
           cp profile-3d-contrib/profile-night-green.svg dist/3d-dark.svg
           cp profile-3d-contrib/profile-green-animate.svg dist/3d-light.svg
+          node design/build.js --still dist/3d-dark.svg dist/3d-light.svg
 
       - name: Contribution snake
         uses: Platane/snk@v3
